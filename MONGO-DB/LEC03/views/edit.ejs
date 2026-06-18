@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        form{
+            background: white;
+            padding: 45px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            width: 360px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            animation: fadeUp 0.5s ease;
+        }
+
+        @keyframes fadeUp{
+            from{ opacity: 0; transform: translateY(20px); }
+            to{ opacity: 1; transform: translateY(0); }
+        }
+
+        input{
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'Poppins', Arial, sans-serif;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        input:focus{
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.15);
+        }
+
+        button{
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Poppins', Arial, sans-serif;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(102,126,234,0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        button:hover{
+            background: linear-gradient(135deg, #4c63d2, #5d3a8f);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102,126,234,0.45);
+        }
+
+        button:active{
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <form action="/edit/<%=data.id%>" method="POST" class="form-card">
+    
+    <input type="text" name="name" placeholder="Enter Name" value="<%=data.name%>">
+    
+    <input type="number" name="age" placeholder="Enter Age" value="<%=data.age%>">
+    
+    <input type="email" name="email" placeholder="Enter Email" value="<%=data.email%>">
+    
+    <button type="submit">Edit Student</button>
+
+</form>
+    
+</body>
+</html>
